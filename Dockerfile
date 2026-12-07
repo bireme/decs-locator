@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Symfony CLI
-RUN curl -sS https://get.symfony.com/cli/installer | bash
+RUN curl -sS https://get.symfony.com/cli/installer | bash -s -- --install-dir=/usr/local/bin
 
 
 ##########################################################################
@@ -30,7 +30,7 @@ COPY ./docker/php/php-fpm.conf-development /usr/local/etc/php-fpm.conf
 COPY ./docker/php/php.ini-development /usr/local/etc/php/php.ini
 
 # Copy Symfony CLI from builder stage
-COPY --from=builder /root/.symfony5/bin/symfony /usr/local/bin/symfony
+COPY --from=builder /usr/local/bin/symfony /usr/local/bin/symfony
 
 # Copy composer binary to the image
 COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
